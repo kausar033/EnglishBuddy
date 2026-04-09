@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'recording_screen.dart';
+import 'dart:math';
 
 class PromptScreen extends StatefulWidget {
   const PromptScreen({super.key});
@@ -280,8 +281,12 @@ class _PromptScreenState extends State<PromptScreen> {
   int _currentIndex = 0;
 
   void _nextPrompt() {
+    var random = Random();
+    int min = 1;
+    int max = _prompts.length;
+    int result = min + random.nextInt(max - min + 1);
     setState(() {
-      _currentIndex = (_currentIndex + 1) % _prompts.length;
+      _currentIndex = result % _prompts.length;
     });
   }
 
